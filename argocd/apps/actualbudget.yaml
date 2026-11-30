@@ -13,7 +13,7 @@ spec:
   sources:
     - chart: actualbudget
       repoURL: https://community-charts.github.io/helm-charts
-      targetRevision: 1.9.5
+      targetRevision: 1.9.6
       helm:
         releaseName: actualbudget
         valueFiles:
