@@ -1,0 +1,110 @@
+controllers:
+  atuin:
+    pod:
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: "OnRootMismatch"
+        runAsNonRoot: true
+    containers:
+      app:
+        image:
+          repository: ghcr.io/atuinsh/atuin
+          # renovate: datasource=docker depName=atuinsh/atuin registryUrl=https://ghcr.io
+          tag: 18.26.0
+          pullPolicy: IfNotPresent
+        # Image ENTRYPOINT is /usr/local/bin/atuin-server (split from the client
+        # binary in v18.12.0). /usr/local/bin/atuin-server start.
+        args:
+          - start
+        env:
+          ATUIN_HOST: "0.0.0.0"
+          ATUIN_PORT: "8888"
+          ATUIN_OPEN_REGISTRATION: "true"
+          # Cilium gateway is the only ingress; without this every logged client
+          # address is the gateway pod's.
+          ATUIN_TRUSTED_PROXIES: "10.244.0.0/16"
+          # Metrics listener defaults to 127.0.0.1:9001 and serves /metrics.
+          ATUIN_METRICS__ENABLE: "true"
+          ATUIN_METRICS__HOST: "0.0.0.0"
+          ATUIN_METRICS__PORT: "9001"
+          TZ: America/Edmonton
+          RUST_LOG: "info,atuin_server=info"
+        envFrom:
+          - secretRef:
+              name: atuin-db-url
+        probes:
+          liveness: &probes
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /healthz
+                port: 8888
+              initialDelaySeconds: 0
+              periodSeconds: 10
+              timeoutSeconds: 1
+              failureThreshold: 3
+          readiness: *probes
+          startup:
+            enabled: true
+            spec:
+              httpGet:
+                path: /healthz
+                port: 8888
+              failureThreshold: 30
+              periodSeconds: 10
+        resources:
+          requests:
+            cpu: 10m
+            memory: 256Mi
+          limits:
+            memory: 1Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          readOnlyRootFilesystem: true
+
+service:
+  app:
+    controller: atuin
+    ports:
+      http:
+        port: 8888
+      metrics:
+        port: 9001
+
+route:
+  main:
+    parentRefs:
+      - name: l2-gateway
+        namespace: kube-system
+        sectionName: atuin-listener
+    hostnames:
+      - atuin.k8s.notsodefault.ca
+    rules:
+      - matches:
+          - path:
+              type: PathPrefix
+              value: /
+        backendRefs:
+          - kind: Service
+            port: 8888
+            name: atuin
+            namespace: atuin
+
+persistence:
+  config:
+    type: persistentVolumeClaim
+    accessMode: ReadWriteOnce
+    size: 1Gi
+    storageClass: local-path
+    globalMounts:
+      - path: /config
+  tmp:
+    type: emptyDir
+    globalMounts:
+      - path: /tmp

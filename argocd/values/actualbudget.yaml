@@ -1,5 +1,4 @@
-# Actual Budget — community-charts/actualbudget chart
-# Traffic is served by the Gateway API HTTPRoute in argocd/objects/actualbudget/httproute.yaml.
+# Actual Budget
 #
 # CHART QUIRK — read before editing.
 # The chart renders every OpenID setting — the `actualbudget-openid-secret` Secret and the

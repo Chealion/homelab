@@ -184,6 +184,21 @@ spec:
 
     - protocol: HTTPS
       port: 443
+      name: atuin-listener
+      hostname: atuin.k8s.notsodefault.ca
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              shared-gateway-access: "true"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: atuin-listener-cert
+
+    - protocol: HTTPS
+      port: 443
       name: actualbudget-listener
       hostname: budget.k8s.notsodefault.ca
       allowedRoutes:

@@ -1,0 +1,61 @@
+---
+# CNPG Postgres cluster for Atuin's history store.
+# Mirrors argocd/objects/homeassistant/cluster/cluster.yaml, including 3 instances:
+# streaming replication means each instance holds a full copy of the data on its
+# own local-path volume, so a replica promotes when the primary's node is lost.
+# The anti-affinity key is only a spread if the nodes carry zone labels; if they
+# share one zone label the 3 replicas can co-locate and there is no spread.
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: atuin-db-cluster
+spec:
+  instances: 3
+  primaryUpdateStrategy: unsupervised
+
+  storage:
+    storageClass: local-path
+    size: 8Gi
+
+  postgresql:
+    parameters:
+      shared_buffers: 128MB
+    pg_hba:
+      - host all all 10.244.0.0/16 md5
+
+  # Creates the atuin database and grants atuin-db-user access.
+  bootstrap:
+    initdb:
+      database: atuin
+      owner: atuin-db-user
+      secret:
+        name: atuin-db-user
+
+  enableSuperuserAccess: false
+
+  affinity:
+    enablePodAntiAffinity: true
+    topologyKey: topology.kubernetes.io/zone
+
+  resources:
+    requests:
+      memory: 256Mi
+      cpu: "0.5"
+    limits:
+      memory: 512Mi
+      cpu: "1"
+
+  podSecurityContext:
+    runAsUser: 26
+    runAsGroup: 26
+    fsGroup: 26
+    runAsNonRoot: true
+
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+    privileged: false
+    readOnlyRootFilesystem: true
+    runAsNonRoot: true

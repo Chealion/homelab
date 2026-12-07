@@ -26,6 +26,7 @@ Managed via two app-of-apps entrypoints: [`argocd_infra_applications.yaml`](./ar
 ### Applications
 
 * [Actual Budget](https://actualbudget.org/)
+* [Atuin](https://atuin.sh)
 * [ClickStack](https://github.com/ClickHouse/ClickStack)
 * [Headlamp](https://github.com/headlamp/headlamp)
 * [Home Assistant](https://www.home-assistant.io/)
@@ -46,7 +47,9 @@ Managed via two app-of-apps entrypoints: [`argocd_infra_applications.yaml`](./ar
   ```
 
 ## Credential Rotation
+* Actual Budget - OIDC: OIDC creds from Authentik (`oidc-actualbudget`) - restart `actualbudget`
 * Argo CD - OIDC: OIDC creds from Authentik - restart `argocd-dex-server`
+* Atuin - PostgreSQL: DB access via CNPG (`atuin-db-user` 1Password item) - restart `atuin`
 * Authentik - PostgreSQL: DB access - restart `authentik`
 * Cert Manager - CloudFlare: API key
 * ClickStack - ClickHouse: Password is `clickhouse-app-password`. After rotation, the connection password must be manually updated in the HyperDX UI (Settings -> Connections).
