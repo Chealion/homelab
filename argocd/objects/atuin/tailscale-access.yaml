@@ -12,5 +12,4 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        # atuin.taila8d0e.ts.net
         - atuin
