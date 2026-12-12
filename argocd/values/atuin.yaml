@@ -12,7 +12,7 @@ controllers:
         image:
           repository: ghcr.io/atuinsh/atuin
           # renovate: datasource=docker depName=atuinsh/atuin registryUrl=https://ghcr.io
-          tag: 18.27.0
+          tag: 18.28.0
           pullPolicy: IfNotPresent
         args:
           - start
