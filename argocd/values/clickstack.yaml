@@ -14,7 +14,7 @@ hyperdx:
   deployment:
     resources:
       requests:
-        cpu: 100m
+        cpu: 25m
         memory: 256Mi
       limits:
         memory: 512Mi
@@ -80,6 +80,12 @@ clickhouse:
               - DAC_OVERRIDE
               - SETGID
               - SETUID
+        resources:
+          requests:
+            cpu: 50m
+            memory: 256Mi
+          limits:
+            memory: 512Mi
   cluster:
     spec:
       podTemplate:
@@ -187,6 +193,25 @@ mongodb:
     version: "8.0.34"
     statefulSet:
       spec:
+        template:
+          spec:
+            containers:
+              - name: mongod
+                resources:
+                  requests:
+                    cpu: 50m
+                    memory: 400M
+                  limits:
+                    cpu: "1"
+                    memory: 500M
+              - name: mongodb-agent
+                resources:
+                  requests:
+                    cpu: 50m
+                    memory: 400M
+                  limits:
+                    cpu: "1"
+                    memory: 500M
         volumeClaimTemplates:
           - metadata:
               name: data-volume
@@ -215,7 +240,7 @@ otel-collector:
         ttl: 1080h
   resources:
     requests:
-      cpu: 100m
+      cpu: 25m
       memory: 128Mi
     limits:
       memory: 256Mi

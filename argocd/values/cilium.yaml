@@ -26,16 +26,25 @@ cgroup:
 k8sClientRateLimit:
   qps: 30
   burst: 35
+resources:
+  requests:
+    cpu: 150m
 # Enables Cilium's L7 policy. Not envoy.
 l7Proxy: true
 envoy:
   enabled: true
+  resources:
+    requests:
+      cpu: 10m
   securityContext:
     capabilities:
       keepCapNetBindService: true
 prometheus:
   enabled: true
 operator:
+  resources:
+    requests:
+      cpu: 25m
   prometheus:
     enabled: true
 encryption:
@@ -63,8 +72,19 @@ hubble:
   enabled: true
   relay:
     enabled: true
+    resources:
+      requests:
+        cpu: 10m
   ui:
     enabled: true
+    backend:
+      resources:
+        requests:
+          cpu: 10m
+    frontend:
+      resources:
+        requests:
+          cpu: 10m
   metrics:
     enableOpenMetrics: true
     enabled: 

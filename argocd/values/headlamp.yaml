@@ -1,6 +1,10 @@
 ingress:
   enabled: false
 
+resources:
+  requests:
+    cpu: 10m
+
 httpRoute:
   enabled: true
   parentRefs:

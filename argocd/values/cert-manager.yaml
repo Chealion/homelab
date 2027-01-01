@@ -1,6 +1,17 @@
 ---
 crds:
   enabled: true
+resources:
+  requests:
+    cpu: 10m
+cainjector:
+  resources:
+    requests:
+      cpu: 10m
+webhook:
+  resources:
+    requests:
+      cpu: 20m
 config:
   gatewayAPI:
     enabled: true

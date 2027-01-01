@@ -1,5 +1,9 @@
 mode: daemonset
 
+resources:
+  requests:
+    cpu: 100m
+
 image:
   repository: otel/opentelemetry-collector-contrib
   pullPolicy: IfNotPresent

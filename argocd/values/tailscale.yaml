@@ -1,6 +1,9 @@
 ---
 installCRDs: true
 operatorConfig:
+  resources:
+    requests:
+      cpu: 10m
   ingressClass:
     enabled: true
 # Uncomment to enable Kube API access. Not required since nodes are connected to Tailscale now

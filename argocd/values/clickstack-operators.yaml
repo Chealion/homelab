@@ -1,2 +1,8 @@
-# Values for clickstack-operators
-# No custom values required.
+---
+mongodb-operator:
+  operator:
+    resources:
+      requests:
+        cpu: 50m
+      limits:
+        cpu: 200m

@@ -29,6 +29,9 @@ redis:
   enabled: true
 
 server:
+  resources:
+    requests:
+      cpu: 75m
   containerSecurityContext:
     runAsNonRoot: true
     #   readOnlyRootFilesystem: true
@@ -44,6 +47,9 @@ server:
       enabled: true
 
 worker:
+  resources:
+    requests:
+      cpu: 100m
   containerSecurityContext:
     runAsNonRoot: true
     # readOnlyRootFilesystem: true

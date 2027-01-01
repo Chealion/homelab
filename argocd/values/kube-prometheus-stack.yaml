@@ -14,6 +14,9 @@ alertmanager: # Line 384
 
 grafana: # Line 1225
   enabled: true
+  resources:
+    requests:
+      cpu: 50m
   defaultDashbordsTimezone: America/Edmonton
   admin:
     existingSecret: "grafana-admin"
@@ -322,6 +325,9 @@ kubeApiServer:
 
 prometheus-node-exporter: # Line 2502
   enabled: true
+  resources:
+    requests:
+      cpu: 20m
   # May need relabelling?
 
 prometheus: # Line 3369
@@ -344,6 +350,9 @@ prometheus: # Line 3369
         action: replace
 
   prometheusSpec:
+    resources:
+      requests:
+        cpu: 200m
     persistentVolumeClaimRetentionPolicy:
       whenDeleted: Retain
 
@@ -366,4 +375,14 @@ prometheus: # Line 3369
     podMonitorSelectorNilUsesHelmValues: false
     probeSelectorNilUsesHelmValues: false
     ruleSelectorNilUsesHelmValues: false
+
+kube-state-metrics:
+  resources:
+    requests:
+      cpu: 20m
+
+prometheusOperator:
+  resources:
+    requests:
+      cpu: 20m
 

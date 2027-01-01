@@ -28,15 +28,39 @@ configs:
       p, role:none, *, *, */*, deny
       g, argocd-admins, role:admin
 controller:
+  resources:
+    requests:
+      cpu: 100m
   metrics:
     enabled: true
 redis:
+  resources:
+    requests:
+      cpu: 10m
   metrics:
     enabled: true
 server:
+  resources:
+    requests:
+      cpu: 10m
   metrics:
     enabled: true
 repoServer:
+  resources:
+    requests:
+      cpu: 50m
   metrics:
     enabled: true
+dex:
+  resources:
+    requests:
+      cpu: 10m
+applicationSet:
+  resources:
+    requests:
+      cpu: 10m
+notifications:
+  resources:
+    requests:
+      cpu: 10m
 

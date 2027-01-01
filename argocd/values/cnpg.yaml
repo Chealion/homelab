@@ -1,2 +1,4 @@
 ---
-# No overrides needed for basic operator installation
+resources:
+  requests:
+    cpu: 100m
